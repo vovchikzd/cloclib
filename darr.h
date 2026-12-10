@@ -23,6 +23,7 @@ bool darray_append(struct DArray * const darr, void* elem);
 #ifdef DARRAY_IMPLEMENTATION
 
 #include <stdlib.h>
+#include <string.h>
 
 struct DArray darray_init_capacity(size_t capacity, size_t bytes) {
   struct DArray darr = darray_init(bytes);
