@@ -2,7 +2,8 @@
 #define DARRAY_HEADER__
 
 #include <stdbool.h>
-#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "common.h"
 
@@ -15,27 +16,24 @@ struct DArray {
   .len = 0, .cap = 0, .bytes = (size_t)(b), .buf = null \
 }
 
+#define darray_free(darr) do {\
+  free(darr.buf); \
+  darr.len = 0, darr.cap = 0, darr.bytes = 0, darr.buf = null; \
+} while (0)
+
+#define darray_clear(darr) (darr.len = 0)
+
 struct DArray darray_init_capacity(size_t capacity, size_t bytes);
-void darray_free(struct DArray * const darr);
 bool darray_grow(struct DArray * const darr, size_t capacity);
 bool darray_append(struct DArray * const darr, void* elem);
 
 #ifdef DARRAY_IMPLEMENTATION
-
-#include <stdlib.h>
-#include <string.h>
 
 struct DArray darray_init_capacity(size_t capacity, size_t bytes) {
   struct DArray darr = darray_init(bytes);
   void* buf = malloc(capacity * bytes);
   if (buf != null) darr.cap = capacity, darr.bytes = bytes, darr.buf = buf;
   return darr;
-}
-
-void darray_free(struct DArray * const darr) {
-  free(darr->buf);
-  darr->len = 0, darr->cap = 0
-    , darr->bytes = 0, darr->buf = null;
 }
 
 bool darray_grow(struct DArray * const darr, size_t capacity) {
