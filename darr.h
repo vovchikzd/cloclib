@@ -1,5 +1,5 @@
-#ifndef DARRAY_HEADER__
-#define DARRAY_HEADER__
+#ifndef CLOCLIB_DARRAY_HEADER__
+#define CLOCLIB_DARRAY_HEADER__
 
 #include <stdbool.h>
 #include <stdlib.h>
@@ -60,4 +60,4 @@ bool darray_append(struct DArray * const darr, void* elem) {
 
 #endif // DARRAY_IMPLEMENTATION
 
-#endif // DARRAY_HEADER__
+#endif // CLOCLIB_DARRAY_HEADER__

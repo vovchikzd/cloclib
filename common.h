@@ -1,5 +1,5 @@
-#ifndef COMMON_DECLARATIONS_
-#define COMMON_DECLARATIONS_
+#ifndef CLOCLIB_COMMON_DECLARATIONS_
+#define CLOCLIB_COMMON_DECLARATIONS_
 
 #include <iso646.h>
 #include <stdint.h>
@@ -37,4 +37,4 @@ typedef double f64;
     } while (--__size > 0);                    \
   } while (0)
 
-#endif  // COMMON_DECLARATIONS_
+#endif  // CLOCLIB_COMMON_DECLARATIONS_

@@ -1,5 +1,5 @@
-#ifndef DARRAY_TYPE_PRESERVE_HEADER__
-#define DARRAY_TYPE_PRESERVE_HEADER__
+#ifndef CLOCLIB_DARRAY_TYPE_PRESERVE_HEADER__
+#define CLOCLIB_DARRAY_TYPE_PRESERVE_HEADER__
 
 #include <stdlib.h>
 
@@ -61,4 +61,4 @@ struct DArrayMeta {
   (ptr)[(darray_meta(ptr)->len)++] = elem; \
 } while (0)
 
-#endif // DARRAY_TYPE_PRESERVE_HEADER__
+#endif // CLOCLIB_DARRAY_TYPE_PRESERVE_HEADER__
