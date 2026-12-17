@@ -55,7 +55,7 @@ struct DArrayMeta {
   if ((ptr) == null) darray_init(ptr);     \
   size_t len = darray_len(ptr);            \
   size_t cap = darray_cap(ptr);            \
-  if (len >= cap) {                        \
+  while (len >= cap) {                     \
     darray_grow(ptr, cap * 2);             \
   }                                        \
   (ptr)[(darray_meta(ptr)->len)++] = elem; \

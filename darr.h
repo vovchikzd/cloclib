@@ -21,8 +21,6 @@ struct DArray {
   darr.len = 0, darr.cap = 0, darr.bytes = 0, darr.buf = null; \
 } while (0)
 
-#define darray_clear(darr) (darr.len = 0)
-
 struct DArray darray_init_capacity(size_t capacity, size_t bytes);
 bool darray_grow(struct DArray * const darr, size_t capacity);
 bool darray_append(struct DArray * const darr, void* elem);
