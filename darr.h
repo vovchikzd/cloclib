@@ -27,6 +27,8 @@ bool darray_append(struct DArray * const darr, void* elem);
 void* darray_pop(struct DArray * const arr);
 bool darray_set(struct DArray * const arr, size_t ind, void* elem);
 
+#endif // CLOCLIB_DARRAY_HEADER__
+
 #ifdef DARRAY_IMPLEMENTATION
 
 struct DArray darray_init_capacity(size_t capacity, size_t bytes) {
@@ -72,5 +74,3 @@ bool darray_set(struct DArray * const arr, size_t ind, void* elem) {
 
 
 #endif // DARRAY_IMPLEMENTATION
-
-#endif // CLOCLIB_DARRAY_HEADER__
