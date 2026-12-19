@@ -24,6 +24,8 @@ struct DArray {
 struct DArray darray_init_capacity(size_t capacity, size_t bytes);
 bool darray_grow(struct DArray * const darr, size_t capacity);
 bool darray_append(struct DArray * const darr, void* elem);
+void* darray_pop(struct DArray * const arr);
+bool darray_set(struct DArray * const arr, size_t ind, void* elem);
 
 #ifdef DARRAY_IMPLEMENTATION
 
@@ -52,6 +54,19 @@ bool darray_append(struct DArray * const darr, void* elem) {
 
   void* addr = ((char*)(darr->buf)) + ((darr->len)++ * darr->bytes);
   memcpy(addr, elem, darr->bytes);
+  return true;
+}
+
+void* darray_pop(struct DArray * const arr) {
+  if (arr->len == 0) return null;
+
+  return (void*)(((char*)arr->buf) + arr->bytes * (--arr->len));
+}
+
+bool darray_set(struct DArray * const arr, size_t ind, void* elem) {
+  if (ind >= arr->len) return false;
+
+  memcpy(((char*)arr->buf) + arr->bytes * ind, elem, arr->bytes);
   return true;
 }
 
