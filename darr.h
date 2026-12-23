@@ -17,8 +17,8 @@ struct DArray {
 }
 
 #define darray_free(darr) do {\
-  free(darr.buf); \
-  darr.len = 0, darr.cap = 0, darr.bytes = 0, darr.buf = null; \
+  free((darr).buf); \
+  (darr).len = 0, (darr).cap = 0, (darr).bytes = 0, (darr).buf = null; \
 } while (0)
 
 struct DArray darray_init_capacity(size_t capacity, size_t bytes);
